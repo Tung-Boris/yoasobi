@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOASOBI ASIA-OCEANIA Tour 2026-2027 "SUPER PLANET" Live in Hong Kong — 演唱會倒數器</title>
+  <style>
+    :root {
+      --bg-deep: #060814;
+      --bg-mid: #0d122b;
+      --accent-1: #ff2e7e;
+      --accent-2: #7b42ff;
+      --accent-3: #00e5ff;
+      --glow-color: rgba(255, 46, 126, 0.35);
+      --card-bg: rgba(16, 22, 48, 0.65);
+      --border-color: rgba(255, 255, 255, 0.14);
+      --text-main: #f4f6ff;
+      --text-muted: #9aa5ce;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 50% 15%, var(--bg-mid), var(--bg-deep) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.8s ease;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Super Planet Orbit Decorations */
+    .orbit-wrapper {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed var(--accent-3);
+      animation: spinSlow 60s linear infinite;
+    }
+
+    .orbit-ring.inner {
+      inset: 140px;
+      border: 1px solid var(--accent-1);
+      animation: spinReverse 40s linear infinite;
+    }
+
+    .planet-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 18px var(--accent-3);
+    }
+
+    .orbit-ring.inner .planet-dot {
+      background: var(--accent-1);
+      box-shadow: 0 0 18px var(--accent-1);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Main Layout */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Top Penlight Bar */
+    .penlight-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 10px 20px;
+      margin-bottom: 32px;
+    }
+
+    .penlight-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .penlight-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px var(--accent-1);
+    }
+
+    .penlight-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .penlight-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .penlight-btn:hover,
+    .penlight-btn.active {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
+      box-shadow: 0 0 16px var(--glow-color);
+      font-weight: 600;
+    }
+
+    /* Hero Title */
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .tour-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, rgba(255,46,126,0.22), rgba(123,66,255,0.22));
+      border: 1px solid var(--accent-1);
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      background: linear-gradient(120deg, #ffffff 20%, var(--accent-3) 55%, var(--accent-1) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Day Switcher */
+    .day-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .day-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 12px 24px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      min-width: 220px;
+    }
+
+    .day-tab strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .day-tab span {
+      font-size: 0.82rem;
+    }
+
+    .day-tab.active {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 25px var(--glow-color);
+      background: linear-gradient(135deg, rgba(255,46,126,0.18), rgba(16,22,48,0.85));
+    }
+
+    /* Countdown Grid */
+    .countdown-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 40px var(--glow-color);
+      margin-bottom: 28px;
+      transition: box-shadow 0.6s ease;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .time-box {
+      background: rgba(6, 10, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 22px 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .time-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-3), transparent);
+    }
+
+    .time-value {
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 20px var(--glow-color);
+    }
+
+    .time-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Progress Bar */
+    .progress-section {
+      margin-top: 8px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Two-column Lower Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .song-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .song-chip {
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .song-chip:hover,
+    .song-chip.active {
+      border-color: var(--accent-3);
+      background: rgba(0, 229, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .lyric-box {
+      background: rgba(6, 10, 26, 0.65);
+      border-left: 3px solid var(--accent-1);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .lyric-jp {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .lyric-zh {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .yt-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 0, 0, 0.16);
+      border: 1px solid rgba(255, 68, 68, 0.55);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .yt-link-btn:hover {
+      background: #ff0000;
+      border-color: #ff0000;
+      box-shadow: 0 0 16px rgba(255, 0, 0, 0.5);
+      transform: translateY(-1px);
+    }
+
+
+
+    .yt-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .yt-fallback-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .venue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .venue-list strong {
+      color: var(--text-main);
+    }
+
+    .share-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--glow-color);
+    }
+
+    @media (max-width: 720px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .yoasobi-info-panel {
+      margin-top: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .yoasobi-info-panel h2 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .yoasobi-bio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .member-card {
+      background: rgba(6, 10, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .member-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-3);
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .member-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .yoasobi-meta-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .yoasobi-meta-list strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 720px) {
+      .yoasobi-bio-grid,
+      .yoasobi-meta-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <div class="orbit-wrapper">
+    <div class="orbit-ring"><div class="planet-dot"></div></div>
+    <div class="orbit-ring inner"><div class="planet-dot"></div></div>
+  </div>
+
+  <main class="container">
+    <!-- Penlight Switcher -->
+    <div class="penlight-bar">
+      <div class="penlight-label">
+        <span class="penlight-dot"></span>
+        <span>應援手燈光效切換</span>
+      </div>
+      <div class="penlight-options">
+        <button class="penlight-btn active" data-theme="yoru">夜驅霓虹粉</button>
+        <button class="penlight-btn" data-theme="idol">偶像星光紫</button>
+        <button class="penlight-btn" data-theme="gunjou">群青電光藍</button>
+        <button class="penlight-btn" data-theme="yuusha">勇者聖輝金</button>
+        <button class="penlight-btn" data-theme="rainbow">全場彩虹應援</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+      <div class="tour-badge">ASIA-OCEANIA TOUR 2026–2027 "SUPER PLANET"</div>
+      <h1>YOASOBI LIVE IN HONG KONG</h1>
+      <p class="subtitle">亞洲國際博覽館 Arena（AsiaWorld-Arena）｜香港時間（UTC+8）即時倒數</p>
+    </header>
+
+    <!-- Day Selector -->
+    <div class="day-switcher">
+      <button class="day-tab active" data-target="2027-01-21T20:00:00+08:00" data-label="Day 1｜2027年1月21日 (四) 20:00">
+        <strong>DAY 1 場次</strong>
+        <span>2027年1月21日（四）20:00 開演</span>
+      </button>
+      <button class="day-tab" data-target="2027-01-22T20:00:00+08:00" data-label="Day 2｜2027年1月22日 (五) 20:00">
+        <strong>DAY 2 場次</strong>
+        <span>2027年1月22日（五）20:00 開演</span>
+      </button>
+    </div>
+
+    <!-- Main Countdown -->
+    <section class="countdown-card">
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-value" id="days">00</div>
+          <div class="time-label">DAYS 天</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-label">HOURS 時</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-label">MINUTES 分</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-label">SECONDS 秒</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-header">
+          <span>超惑星航行進度（自 2026/11/17 公開發售起算）</span>
+          <span id="progress-pct">0.0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Info Grid -->
+    <section class="info-grid">
+      <div class="panel">
+        <h2>🎵 歌單預熱與金句氛圍</h2>
+        <div class="song-list" id="song-list">
+          <button class="song-chip active" data-song="0">夜に駆ける</button>
+          <button class="song-chip" data-song="1">アイドル (Idol)</button>
+          <button class="song-chip" data-song="2">群青</button>
+          <button class="song-chip" data-song="3">勇者</button>
+          <button class="song-chip" data-song="4">怪物</button>
+        </div>
+        <div class="lyric-box">
+          <div class="lyric-jp" id="lyric-jp">騒がしい日々に笑えない君に、思い付く限り眩しい明日を</div>
+          <div class="lyric-zh" id="lyric-zh">獻給在喧囂日常裡笑不出來的你，盡我所能想像最耀眼的明天 ——《夜に駆ける》</div>
+          <div class="yt-footer-row">
+            <a class="yt-link-btn" id="yt-link" href="https://www.youtube.com/watch?v=x8VYWazR5mE" target="_blank" rel="noopener noreferrer">
+              ↗ 前往 YouTube 聆聽《夜に駆ける》
+            </a>
+            <span class="yt-fallback-note">靜音純文字歌詞與連結模式</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>📍 亞博館觀演備忘</h2>
+        <ul class="venue-list">
+          <li><strong>演出場地：</strong>香港赤鱲角 亞洲國際博覽館 Arena</li>
+          <li><strong>推薦交通：</strong>港鐵機場快綫直達「博覽館站」，散場設特別巴士線</li>
+          <li><strong>入場提示：</strong>建議開演前 60–90 分鐘抵達安檢及購買周邊商品</li>
+        </ul>
+        <button class="share-btn" id="copy-btn">📋 一鍵複製倒數應援文案</button>
+      </div>
+    </section>
+
+    <!-- YOASOBI Profile Panel -->
+    <section class="yoasobi-info-panel" id="yoasobi-profile">
+      <h2>✨ YOASOBI 基本資料與組合介紹</h2>
+      <div class="yoasobi-bio-grid">
+        <div class="member-card">
+          <div class="member-role">COMPOSER / PRODUCER 作曲與製作</div>
+          <div class="member-name">Ayase</div>
+          <p class="member-desc">負責詞曲創作、編曲與整體音樂企劃，擅長將小說劇情轉化為高辨識度旋律與明快節奏。</p>
+        </div>
+        <div class="member-card">
+          <div class="member-role">VOCAL 主唱</div>
+          <div class="member-name">ikura（幾田莉拉）</div>
+          <p class="member-desc">以清亮具穿透力的嗓音與細膩情感表達詮釋故事主角視角，同時亦以個人創作歌手身分活躍。</p>
+        </div>
+      </div>
+      <ul class="yoasobi-meta-list">
+        <li><strong>組合定位：</strong>「將小說音樂化（小説を音楽にするユニット）」的雙人音樂組合</li>
+        <li><strong>成軍年份：</strong>2019 年以出道曲〈夜に駆ける〉掀起話題</li>
+        <li><strong>代表作品：</strong>〈夜に駆ける〉、〈アイドル (Idol)〉、〈群青〉、〈勇者〉、〈怪物〉</li>
+        <li><strong>本次巡演：</strong>ASIA-OCEANIA TOUR 2026–2027 "SUPER PLANET" Live in Hong Kong</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    // Themes
+    const themes = {
+      yoru: { a1: '#ff2e7e', a2: '#7b42ff', a3: '#00e5ff', glow: 'rgba(255, 46, 126, 0.38)' },
+      idol: { a1: '#c84bff', a2: '#ff47a3', a3: '#ffd166', glow: 'rgba(200, 75, 255, 0.4)' },
+      gunjou: { a1: '#00b4ff', a2: '#2563eb', a3: '#5eead4', glow: 'rgba(0, 180, 255, 0.38)' },
+      yuusha: { a1: '#f59e0b', a2: '#d97706', a3: '#fef08a', glow: 'rgba(245, 158, 11, 0.38)' },
+      rainbow: { a1: '#ff3b8d', a2: '#38bdf8', a3: '#a3e635', glow: 'rgba(56, 189, 248, 0.42)' }
+    };
+
+    const songs = [
+      {
+        title: '夜に駆ける',
+        theme: 'yoru',
+        vid: 'x8VYWazR5mE',
+        yt: 'https://www.youtube.com/watch?v=x8VYWazR5mE',
+        jp: '騒がしい日々に笑えない君に、思い付く限り眩しい明日を',
+        zh: '獻給在喧囂日常裡笑不出來的你，盡我所能想像最耀眼的明天 ——《夜に駆ける》'
+      },
+      {
+        title: 'アイドル (Idol)',
+        theme: 'idol',
+        vid: 'ZRtdQ81jPUQ',
+        yt: 'https://www.youtube.com/watch?v=ZRtdQ81jPUQ',
+        jp: '誰も彼もが虜にしていく、君は完璧で究極のアイドル',
+        zh: '無論是誰都會為之俘虜，你是完美且究極的偶像 ——《アイドル》'
+      },
+      {
+        title: '群青',
+        theme: 'gunjou',
+        vid: 'Y4nEEZwckuU',
+        yt: 'https://www.youtube.com/watch?v=Y4nEEZwckuU',
+        jp: '好きなものを好きだと言う、怖くて仕方ないけど',
+        zh: '大聲說出喜歡自己所愛的事物，雖然害怕得不得了 ——《群青》'
+      },
+      {
+        title: '勇者',
+        theme: 'yuusha',
+        vid: 'OIBODIPC_8Y',
+        yt: 'https://www.youtube.com/watch?v=OIBODIPC_8Y',
+        jp: 'まるで御伽の話、終わり迎えた証、長すぎる旅路から切り出した一節',
+        zh: '宛如童話故事迎來終結的證明，從漫長旅途中剪下的一段篇章 ——《勇者》'
+      },
+      {
+        title: '怪物',
+        theme: 'rainbow',
+        vid: 'dy90tA3TT1c',
+        yt: 'https://www.youtube.com/watch?v=dy90tA3TT1c',
+        jp: 'ただ君を守るそのために、走る走る走るんだよ',
+        zh: '只為了守護你，我會不斷奔跑、奔跑、向前奔跑 ——《怪物》'
+      }
+    ];
+
+    function applyTheme(key) {
+      const t = themes[key] || themes.yoru;
+      document.documentElement.style.setProperty('--accent-1', t.a1);
+      document.documentElement.style.setProperty('--accent-2', t.a2);
+      document.documentElement.style.setProperty('--accent-3', t.a3);
+      document.documentElement.style.setProperty('--glow-color', t.glow);
+      document.querySelectorAll('.penlight-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === key);
+      });
+    }
+
+    document.querySelectorAll('.penlight-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+
+    document.querySelectorAll('.song-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const idx = Number(chip.dataset.song);
+        const s = songs[idx];
+        document.querySelectorAll('.song-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        document.getElementById('lyric-jp').textContent = s.jp;
+        document.getElementById('lyric-zh').textContent = s.zh;
+        const ytBtn = document.getElementById('yt-link');
+        ytBtn.href = s.yt;
+        ytBtn.textContent = `↗ 前往 YouTube 聆聽《${s.title}》`;
+        applyTheme(s.theme);
+      });
+    });
+
+    // Countdown Logic
+    const saleStart = new Date('2026-11-17T10:00:00+08:00').getTime();
+    let targetTime = new Date('2027-01-21T20:00:00+08:00').getTime();
+    let activeLabel = 'Day 1｜2027年1月21日 (四) 20:00';
+
+    document.querySelectorAll('.day-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        targetTime = new Date(tab.dataset.target).getTime();
+        activeLabel = tab.dataset.label;
+        updateCountdown();
+      });
+    });
+
+    function pad(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('progress-pct').textContent = '100.0%';
+        document.getElementById('progress-fill').style.width = '100%';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = pad(days);
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+
+      const totalSpan = targetTime - saleStart;
+      const elapsed = Math.max(0, now - saleStart);
+      const pct = Math.min(100, Math.max(0, (elapsed / totalSpan) * 100));
+      document.getElementById('progress-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Share Copy
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const d = document.getElementById('days').textContent;
+      const h = document.getElementById('hours').textContent;
+      const m = document.getElementById('minutes').textContent;
+      const s = document.getElementById('seconds').textContent;
+      const text = `🚀 YOASOBI ASIA-OCEANIA TOUR 2026-2027 "SUPER PLANET" Live in Hong Kong (${activeLabel}) 還有 ${d} 天 ${h} 小時 ${m} 分 ${s} 秒就開演啦！亞博館見！✨`;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '✅ 已複製應援文案到剪貼簿！';
+        setTimeout(() => {
+          btn.textContent = '📋 一鍵複製倒數應援文案';
+        }, 2200);
+      } catch (e) {
+        alert(text);
+      }
+    });
+
+    // Starfield & Shooting Stars Canvas
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let shootingStars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      }));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnShootingStar() {
+      if (Math.random() < 0.025 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * canvas.width * 0.8,
+          y: Math.random() * canvas.height * 0.35,
+          len: Math.random() * 90 + 60,
+          speed: Math.random() * 9 + 7,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const st of stars) {
+        st.alpha += st.speed;
+        if (st.alpha > 1 || st.alpha < 0.15) st.speed *= -1;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+        ctx.fill();
+      }
+
+      spawnShootingStar();
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.55);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${s.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.len, s.y - s.len * 0.55);
+        ctx.stroke();
+
+        s.x += s.speed;
+        s.y += s.speed * 0.55;
+        s.alpha -= 0.018;
+        if (s.alpha <= 0) shootingStars.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateStars);
+    }
+
+
+
+
+
+    animateStars();
+  </script>
+</body>
+</html>
